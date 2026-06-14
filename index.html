@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lottie预览器</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  </head>
+  <body>
+    <main class="home-page" id="homePage">
+      <section class="home-frame">
+        <div class="home-copy">
+          <h1>Lottie预览器</h1>
+          <p>动效设计师和开发的好帮手😄</p>
+          <p>支持JSON文件、包含图片素材的ZIP文件</p>
+        </div>
+
+        <label class="home-upload drop-target" id="homeDropZone">
+          <input id="fileInput" type="file" multiple accept=".json,.zip,application/json,application/zip" />
+          <img class="upload-icon" src="./网页素材/icon-上传.svg" alt="" />
+          <span>点击上传文件，或将文件拖到此区域</span>
+          <span>（支持同时上传多个文件）</span>
+        </label>
+
+        <video class="home-demo" src="./网页素材/默认动画素材展示.mp4" autoplay muted loop playsinline></video>
+      </section>
+    </main>
+
+    <main class="work-page hidden" id="workPage">
+      <section class="work-frame">
+        <aside class="file-panel">
+          <h2>文件列表</h2>
+          <label class="side-upload drop-target" id="sideDropZone">
+            <img class="upload-icon small" src="./网页素材/icon-上传.svg" alt="" />
+            <span>点击上传文件，或将文件拖到此区域</span>
+            <span>（支持同时上传多个文件）</span>
+          </label>
+          <div class="file-list" id="fileList"></div>
+        </aside>
+
+        <section class="preview-card">
+          <header class="preview-head">
+            <h2 id="previewTitle">未选择文件</h2>
+            <label class="bg-picker">
+              <span>背景</span>
+              <input id="bgColor" type="color" value="#ffffff" />
+            </label>
+          </header>
+
+          <div class="stage" id="stage">
+            <div id="lottieView" class="lottie-view"></div>
+          </div>
+
+          <footer class="player-bar">
+            <button class="icon-action" id="playBtn" type="button" aria-label="播放或暂停">
+              <img id="playIcon" src="./网页素材/icon-播放.svg" alt="" />
+            </button>
+            <input id="progress" type="range" min="0" max="1000" value="0" disabled />
+            <button class="icon-action" id="loopBtn" type="button" aria-label="切换循环播放">
+              <img id="loopIcon" src="./网页素材/icon-循环.svg" alt="" />
+            </button>
+            <label class="speed-control">
+              <span>速度</span>
+              <input id="speed" type="range" min="0.25" max="3" step="0.25" value="0.75" disabled />
+              <b id="speedValue">0.75x</b>
+            </label>
+          </footer>
+        </section>
+
+        <aside class="asset-panel">
+          <h2>图片素材</h2>
+          <div id="assetList" class="asset-list">
+            <div class="empty-copy">上传后会在这里显示图片素材</div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
